@@ -8,3 +8,4 @@ from .experiencias import reduzir, correr_experiencia, correr_grelha, grafico_gr
 from .metricas import matriz_confusao, metricas_por_classe, roc_auc_macro, avaliar
 from .classificadores.minima_distancia import treinar_mdc, discriminantes_mdc, prever_mdc
 from .classificadores.fisher_lda import treinar_fisher_binario, treinar_fisher, prever_fisher
+from .classificadores.bayes import treinar_bayes, pdf_gaussiana, prever_bayes
