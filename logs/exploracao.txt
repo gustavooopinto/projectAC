@@ -1,0 +1,28 @@
+
+============================================================
+EXPLORACAO
+============================================================
+Dimensão: (15000, 19) -> 17 features
+Numéricas: ['age', 'bmi', 'hours_sleep_per_night', 'stress_level', 'fasting_blood_sugar', 'hba1c_level', 'blood_pressure_systolic', 'blood_pressure_diastolic', 'waist_circumference_cm']
+Categóricas: ['gender', 'city', 'family_history_diabetes', 'physical_activity_level', 'diet_type', 'smoking_status', 'alcohol_consumption', 'income_bracket']
+
+Valores em falta:
+ smoking_status          472
+alcohol_consumption    3788
+income_bracket          463
+dtype: int64
+
+Distribuição das classes:
+ diabetes_risk
+Low         9000
+Moderate    3750
+High        2250
+Name: count, dtype: int64
+
+Pares mais correlacionados:
+  bmi / waist_circumference_cm: 0.94
+  fasting_blood_sugar / hba1c_level: 0.91
+  age / blood_pressure_systolic: 0.48
+  hours_sleep_per_night / stress_level: -0.38
+  bmi / blood_pressure_systolic: 0.34
+  blood_pressure_systolic / waist_circumference_cm: 0.32

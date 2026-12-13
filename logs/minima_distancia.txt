@@ -1,0 +1,18 @@
+
+============================================================
+MINIMA_DISTANCIA
+============================================================
+Mínima Distância euclidiana (validação, 30 runs):
+  exatidao        média 0.670 ± 0.007 | mediana 0.670 [IQR 0.009]
+  sensibilidade   média 0.661 ± 0.008 | mediana 0.662 [IQR 0.009]
+  especificidade  média 0.828 ± 0.004 | mediana 0.828 [IQR 0.004]
+  precisao        média 0.646 ± 0.010 | mediana 0.647 [IQR 0.013]
+  f1              média 0.646 ± 0.008 | mediana 0.648 [IQR 0.012]
+  roc_auc         média 0.818 ± 0.006 | mediana 0.818 [IQR 0.009]
+Mínima Distância mahalanobis (validação, 30 runs):
+  exatidao        média 0.739 ± 0.008 | mediana 0.738 [IQR 0.009]
+  sensibilidade   média 0.728 ± 0.008 | mediana 0.728 [IQR 0.013]
+  especificidade  média 0.873 ± 0.003 | mediana 0.873 [IQR 0.004]
+  precisao        média 0.715 ± 0.007 | mediana 0.713 [IQR 0.011]
+  f1              média 0.711 ± 0.008 | mediana 0.710 [IQR 0.012]
+  roc_auc         média 0.872 ± 0.004 | mediana 0.872 [IQR 0.005]

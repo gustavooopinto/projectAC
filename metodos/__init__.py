@@ -1,0 +1,9 @@
+from .dados import carregar_csv, preprocessar, separar_teste, runs_treino_validacao, normalizar, CLASSES
+from .exploracao import analise_exploratoria
+from .selecao import (kruskal_wallis, ranking_kruskal_wallis, curva_roc, auc, ranking_roc_auc,
+                      correlacao, selecionar_features)
+from .reducao import pca, variancia_explicada, criterio_kaiser, grafico_scree, projetar_pca, lda, grafico_projecao
+from .registo import secao
+from .experiencias import avaliar_runs, resumo
+from .metricas import matriz_confusao, metricas_por_classe, roc_auc_macro, avaliar
+from .classificadores.minima_distancia import treinar_mdc, discriminantes_mdc, prever_mdc

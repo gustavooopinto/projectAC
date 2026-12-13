@@ -1,0 +1,126 @@
+
+============================================================
+SELECAO
+============================================================
+Ranking Kruskal-Wallis:
+ 1. fasting_blood_sugar-->8072.18
+ 2. hba1c_level-->7803.22
+ 3. age-->1335.33
+ 4. bmi-->1192.81
+ 5. waist_circumference_cm-->1015.44
+ 6. blood_pressure_systolic-->689.13
+ 7. blood_pressure_diastolic-->400.44
+ 8. family_history_diabetes-->293.41
+ 9. physical_activity_level=Active-->223.22
+10. physical_activity_level=Sedentary-->217.16
+11. stress_level-->163.71
+12. hours_sleep_per_night-->30.82
+13. income_bracket=High-->8.06
+14. city=Delhi-->7.97
+15. city=Indore-->6.09
+16. income_bracket=Middle-->6.01
+17. smoking_status=Never-->5.86
+18. city=Kanpur-->5.56
+19. city=Nagpur-->5.12
+20. smoking_status=Desconhecido-->4.93
+21. physical_activity_level=Moderate-->4.56
+22. city=Bengaluru-->4.32
+23. city=Hyderabad-->4.00
+24. smoking_status=Current-->3.95
+25. smoking_status=Former-->3.86
+26. city=Lucknow-->3.50
+27. diet_type=Vegan-->3.13
+28. gender=Other-->3.12
+29. city=Bhopal-->3.09
+30. city=Patna-->3.03
+31. city=Pune-->2.86
+32. diet_type=Pescatarian-->2.82
+33. city=Thane-->2.64
+34. city=Visakhapatnam-->2.43
+35. income_bracket=Desconhecido-->2.43
+36. city=Chennai-->2.17
+37. city=Jaipur-->2.05
+38. city=Kolkata-->1.37
+39. income_bracket=Low-->1.06
+40. city=Surat-->0.94
+41. diet_type=Non-Vegetarian-->0.89
+42. alcohol_consumption=Never-->0.87
+43. alcohol_consumption=Regular-->0.86
+44. alcohol_consumption=Desconhecido-->0.63
+45. city=Ahmedabad-->0.60
+46. diet_type=Vegetarian-->0.35
+47. city=Mumbai-->0.34
+48. alcohol_consumption=Occasional-->0.32
+49. gender=Female-->0.25
+50. gender=Male-->0.21
+
+Ranking ROC-AUC (cada classe contra as restantes):
+    feature                                        Low  Moderate      High  média max(AUC,1-AUC)
+ 1. fasting_blood_sugar                          0.089     0.720     0.949     0.860
+ 2. hba1c_level                                  0.097     0.715     0.943     0.854
+ 3. age                                          0.327     0.614     0.658     0.648
+ 4. bmi                                          0.339     0.597     0.661     0.640
+ 5. waist_circumference_cm                       0.351     0.589     0.649     0.629
+ 6. blood_pressure_systolic                      0.377     0.576     0.619     0.606
+ 7. blood_pressure_diastolic                     0.404     0.561     0.591     0.583
+ 8. family_history_diabetes                      0.421     0.558     0.565     0.567
+ 9. physical_activity_level=Active               0.572     0.456     0.430     0.562
+10. physical_activity_level=Sedentary            0.435     0.531     0.578     0.558
+11. stress_level                                 0.439     0.544     0.550     0.551
+12. hours_sleep_per_night                        0.526     0.484     0.475     0.522
+13. income_bracket=High                          0.486     0.506     0.516     0.512
+14. physical_activity_level=Moderate             0.494     0.514     0.492     0.509
+15. income_bracket=Middle                        0.508     0.502     0.482     0.509
+16. city=Delhi                                   0.491     0.507     0.506     0.507
+17. smoking_status=Never                         0.504     0.490     0.507     0.507
+18. income_bracket=Low                           0.507     0.493     0.497     0.506
+19. city=Kolkata                                 0.505     0.499     0.492     0.505
+20. city=Hyderabad                               0.496     0.501     0.506     0.504
+21. smoking_status=Former                        0.498     0.504     0.497     0.503
+22. city=Bengaluru                               0.502     0.501     0.494     0.503
+23. gender=Male                                  0.503     0.500     0.495     0.503
+24. gender=Female                                0.497     0.501     0.504     0.503
+25. smoking_status=Current                       0.499     0.503     0.496     0.503
+26. city=Surat                                   0.503     0.496     0.501     0.502
+27. city=Chennai                                 0.497     0.500     0.504     0.502
+28. income_bracket=Desconhecido                  0.499     0.498     0.505     0.502
+29. city=Kanpur                                  0.500     0.502     0.497     0.502
+30. alcohol_consumption=Never                    0.501     0.497     0.501     0.502
+31. alcohol_consumption=Occasional               0.498     0.503     0.499     0.502
+32. city=Indore                                  0.500     0.502     0.497     0.502
+33. city=Ahmedabad                               0.502     0.497     0.501     0.502
+34. alcohol_consumption=Desconhecido             0.501     0.501     0.497     0.502
+35. diet_type=Non-Vegetarian                     0.501     0.500     0.497     0.502
+36. diet_type=Vegan                              0.498     0.500     0.503     0.502
+37. city=Mumbai                                  0.502     0.498     0.499     0.502
+38. alcohol_consumption=Regular                  0.499     0.499     0.503     0.502
+39. city=Jaipur                                  0.499     0.499     0.503     0.502
+40. city=Patna                                   0.502     0.498     0.500     0.501
+41. city=Bhopal                                  0.499     0.499     0.503     0.501
+42. city=Pune                                    0.499     0.501     0.501     0.501
+43. city=Nagpur                                  0.500     0.502     0.498     0.501
+44. smoking_status=Desconhecido                  0.499     0.502     0.500     0.501
+45. city=Lucknow                                 0.501     0.499     0.499     0.501
+46. city=Thane                                   0.501     0.500     0.499     0.501
+47. gender=Other                                 0.500     0.499     0.501     0.501
+48. city=Visakhapatnam                           0.500     0.499     0.501     0.501
+49. diet_type=Pescatarian                        0.501     0.499     0.500     0.501
+50. diet_type=Vegetarian                         0.499     0.500     0.500     0.501
+
+Pares de features mais correlacionados:
+  gender=Female / gender=Male: -0.98
+  bmi / waist_circumference_cm: 0.94
+  fasting_blood_sugar / hba1c_level: 0.91
+  diet_type=Non-Vegetarian / diet_type=Vegetarian: -0.91
+  smoking_status=Current / smoking_status=Never: -0.71
+  income_bracket=High / income_bracket=Middle: -0.57
+  income_bracket=Low / income_bracket=Middle: -0.53
+  alcohol_consumption=Never / alcohol_consumption=Occasional: -0.51
+  physical_activity_level=Active / physical_activity_level=Sedentary: -0.50
+  physical_activity_level=Active / physical_activity_level=Moderate: -0.50
+
+Features removidas por redundância:
+  hba1c_level (r = 0.91 com fasting_blood_sugar)
+  waist_circumference_cm (r = 0.94 com bmi)
+
+Features escolhidas (10): ['fasting_blood_sugar', 'age', 'bmi', 'blood_pressure_systolic', 'blood_pressure_diastolic', 'family_history_diabetes', 'physical_activity_level=Active', 'physical_activity_level=Sedentary', 'stress_level', 'hours_sleep_per_night']
