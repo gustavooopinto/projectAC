@@ -146,5 +146,38 @@ kw20_corr0.9: 18 features
   Bayes                            kw20_corr0.9           none        F1 score 0.690 ± 0.008 | ROC-AUC 0.881
   Bayes                            kw20_corr0.9           pca_kaiser  F1 score 0.516 ± 0.011 | ROC-AUC 0.780
   Bayes                            kw20_corr0.9           lda         F1 score 0.719 ± 0.008 | ROC-AUC 0.905
+  kNN (k=23)                       todas                  none        F1 score 0.436 ± 0.012 | ROC-AUC 0.801
+  kNN (k=23)                       todas                  pca_kaiser  F1 score 0.459 ± 0.013 | ROC-AUC 0.809
+  kNN (k=23)                       todas                  lda         F1 score 0.624 ± 0.196 | ROC-AUC 0.817
+  kNN (k=23)                       kw3                    none        F1 score 0.724 ± 0.008 | ROC-AUC 0.902
+  kNN (k=23)                       kw3                    pca_kaiser  F1 score 0.721 ± 0.007 | ROC-AUC 0.901
+  kNN (k=23)                       kw3                    lda         F1 score 0.722 ± 0.007 | ROC-AUC 0.901
+  kNN (k=23)                       kw3_corr0.9            none        F1 score 0.696 ± 0.007 | ROC-AUC 0.889
+  kNN (k=23)                       kw3_corr0.9            pca_kaiser  F1 score 0.593 ± 0.007 | ROC-AUC 0.820
+  kNN (k=23)                       kw3_corr0.9            lda         F1 score 0.696 ± 0.007 | ROC-AUC 0.889
+  kNN (k=23)                       kw5                    none        F1 score 0.725 ± 0.009 | ROC-AUC 0.903
+  kNN (k=23)                       kw5                    pca_kaiser  F1 score 0.729 ± 0.009 | ROC-AUC 0.905
+  kNN (k=23)                       kw5                    lda         F1 score 0.728 ± 0.008 | ROC-AUC 0.905
+  kNN (k=23)                       kw5_corr0.9            none        F1 score 0.700 ± 0.008 | ROC-AUC 0.892
+  kNN (k=23)                       kw5_corr0.9            pca_kaiser  F1 score 0.563 ± 0.008 | ROC-AUC 0.802
+  kNN (k=23)                       kw5_corr0.9            lda         F1 score 0.703 ± 0.009 | ROC-AUC 0.894
+  kNN (k=23)                       kw8                    none        F1 score 0.713 ± 0.011 | ROC-AUC 0.903
+  kNN (k=23)                       kw8                    pca_kaiser  F1 score 0.720 ± 0.008 | ROC-AUC 0.900
+  kNN (k=23)                       kw8                    lda         F1 score 0.737 ± 0.007 | ROC-AUC 0.908
+  kNN (k=23)                       kw8_corr0.9            none        F1 score 0.680 ± 0.008 | ROC-AUC 0.886
+  kNN (k=23)                       kw8_corr0.9            pca_kaiser  F1 score 0.652 ± 0.011 | ROC-AUC 0.864
+  kNN (k=23)                       kw8_corr0.9            lda         F1 score 0.709 ± 0.006 | ROC-AUC 0.896
+  kNN (k=23)                       kw12                   none        F1 score 0.680 ± 0.009 | ROC-AUC 0.890
+  kNN (k=23)                       kw12                   pca_kaiser  F1 score 0.711 ± 0.008 | ROC-AUC 0.898
+  kNN (k=23)                       kw12                   lda         F1 score 0.735 ± 0.008 | ROC-AUC 0.907
+  kNN (k=23)                       kw12_corr0.9           none        F1 score 0.626 ± 0.011 | ROC-AUC 0.868
+  kNN (k=23)                       kw12_corr0.9           pca_kaiser  F1 score 0.593 ± 0.009 | ROC-AUC 0.844
+  kNN (k=23)                       kw12_corr0.9           lda         F1 score 0.708 ± 0.008 | ROC-AUC 0.895
+  kNN (k=23)                       kw20                   none        F1 score 0.612 ± 0.010 | ROC-AUC 0.870
+  kNN (k=23)                       kw20                   pca_kaiser  F1 score 0.673 ± 0.009 | ROC-AUC 0.889
+  kNN (k=23)                       kw20                   lda         F1 score 0.738 ± 0.008 | ROC-AUC 0.908
+  kNN (k=23)                       kw20_corr0.9           none        F1 score 0.535 ± 0.013 | ROC-AUC 0.833
+  kNN (k=23)                       kw20_corr0.9           pca_kaiser  F1 score 0.492 ± 0.011 | ROC-AUC 0.790
+  kNN (k=23)                       kw20_corr0.9           lda         F1 score 0.707 ± 0.007 | ROC-AUC 0.895
 
 Melhor (F1 score médio): Bayes | kw8 | lda -> F1 score 0.745 ± 0.008

@@ -9,3 +9,4 @@ from .metricas import matriz_confusao, metricas_por_classe, roc_auc_macro, avali
 from .classificadores.minima_distancia import treinar_mdc, discriminantes_mdc, prever_mdc
 from .classificadores.fisher_lda import treinar_fisher_binario, treinar_fisher, prever_fisher
 from .classificadores.bayes import treinar_bayes, pdf_gaussiana, prever_bayes
+from .classificadores.knn import treinar_knn, vizinhos, votar, prever_knn, procurar_k, grafico_k

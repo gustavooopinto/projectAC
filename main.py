@@ -1,4 +1,5 @@
 import os
+import numpy as np
 from metodos import (carregar_csv, preprocessar, separar_teste, normalizar, CLASSES,
                      analise_exploratoria,
                      ranking_kruskal_wallis, ranking_roc_auc, correlacao, selecionar_features,
@@ -7,7 +8,8 @@ from metodos import (carregar_csv, preprocessar, separar_teste, normalizar, CLAS
                      secao, correr_grelha, grafico_grelha,
                      treinar_mdc, prever_mdc,
                      treinar_fisher, prever_fisher,
-                     treinar_bayes, prever_bayes)
+                     treinar_bayes, prever_bayes,
+                     treinar_knn, prever_knn, procurar_k, grafico_k)
 
 PATH = os.path.dirname(os.path.abspath(__file__))
 FIG = os.path.join(PATH, "figuras")
@@ -81,11 +83,22 @@ if __name__ == "__main__":
             conjuntos[f"kw{n_top}" + ("_corr0.9" if limiar else "")] = sel
     reducoes = [None, "pca_kaiser", "lda"]
 
+    # 5a. kNN: escolha de k (k ímpares até 30, 30 runs, menor erro médio na validação)
+    with secao("knn", LOGS):
+        ks = list(range(1, 30, 2))
+        erros = procurar_k(X[escolhidas].values, y, idx_dev, ks)
+        for k, m, dp in zip(ks, erros.mean(axis=0), erros.std(axis=0)):
+            print(f"k={k:2d}: Error {m:.2f} ± {dp:.2f} %")
+        k_best = ks[int(np.argmin(erros.mean(axis=0)))]
+        print(f"Melhor k (menor erro médio): {k_best}")
+        grafico_k(ks, erros, os.path.join(FIG, "classificadores"))
+
     classificadores = {
         "Minimum Distance (Euclidean)": (lambda Xtr, ytr: treinar_mdc(Xtr, ytr, "euclidean"), prever_mdc),
         "Minimum Distance (Mahalanobis)": (lambda Xtr, ytr: treinar_mdc(Xtr, ytr, "mahalanobis"), prever_mdc),
         "Fisher LDA": (treinar_fisher, prever_fisher),
         "Bayes": (treinar_bayes, prever_bayes),
+        f"kNN (k={k_best})": (lambda Xtr, ytr: treinar_knn(Xtr, ytr, k_best), prever_knn),
     }
 
     with secao("classificadores", LOGS):
