@@ -2,17 +2,19 @@
 ============================================================
 REDUCAO
 ============================================================
-PCA - valores próprios: 2.714, 1.402, 1.168, 1.080, 0.780, 0.769, 0.639, 0.602, 0.490, 0.356
-  1 componentes: 27.1% da variância
-  2 componentes: 41.2% da variância
-  3 componentes: 52.8% da variância
-  4 componentes: 63.6% da variância
-  5 componentes: 71.4% da variância
-  6 componentes: 79.1% da variância
-  7 componentes: 85.5% da variância
-  8 componentes: 91.5% da variância
-  9 componentes: 96.4% da variância
-  10 componentes: 100.0% da variância
-Kaiser: 4 componentes (63.6%)
+PCA - valores próprios: 3.483, 1.698, 1.429, 1.158, 0.944, 0.883, 0.744, 0.630, 0.492, 0.390, 0.087, 0.063
+  1 componentes: 29.0% da variância
+  2 componentes: 43.2% da variância
+  3 componentes: 55.1% da variância
+  4 componentes: 64.7% da variância
+  5 componentes: 72.6% da variância
+  6 componentes: 80.0% da variância
+  7 componentes: 86.2% da variância
+  8 componentes: 91.4% da variância
+  9 componentes: 95.5% da variância
+  10 componentes: 98.8% da variância
+  11 componentes: 99.5% da variância
+  12 componentes: 100.0% da variância
+Kaiser: 4 componentes (64.7%)
 
-LDA - valores próprios de Sw^-1 Sb: 1.3205, 0.0176
+LDA - valores próprios de Sw^-1 Sb: 1.4445, 0.0177

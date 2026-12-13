@@ -84,10 +84,12 @@ def correlacao(X, nomes, pasta_fig=None):
     return R, pares
 
 
-def selecionar_features(rank_kw, R, nomes, n_top=12, limiar_corr=0.9):
-    """Fica com as n_top features do ranking KW e, em cada par com |r| >= limiar_corr,
-    retira a que tem menor H."""
+def selecionar_features(rank_kw, R, nomes, n_top=12, limiar_corr=None):
+    """Fica com as n_top features do ranking KW. Se limiar_corr for dado, em cada par
+    com |r| >= limiar_corr retira a que tem menor H."""
     escolhidas = [f for f, _ in rank_kw[:n_top]]
+    if limiar_corr is None:
+        return escolhidas, []
     removidas = []
     for f in list(escolhidas):            # da maior para a menor H
         if f not in escolhidas:

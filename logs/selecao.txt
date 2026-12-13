@@ -120,7 +120,5 @@ Pares de features mais correlacionados:
   physical_activity_level=Active / physical_activity_level=Moderate: -0.50
 
 Features removidas por redundância:
-  hba1c_level (r = 0.91 com fasting_blood_sugar)
-  waist_circumference_cm (r = 0.94 com bmi)
 
-Features escolhidas (10): ['fasting_blood_sugar', 'age', 'bmi', 'blood_pressure_systolic', 'blood_pressure_diastolic', 'family_history_diabetes', 'physical_activity_level=Active', 'physical_activity_level=Sedentary', 'stress_level', 'hours_sleep_per_night']
+Features escolhidas (12): ['fasting_blood_sugar', 'hba1c_level', 'age', 'bmi', 'waist_circumference_cm', 'blood_pressure_systolic', 'blood_pressure_diastolic', 'family_history_diabetes', 'physical_activity_level=Active', 'physical_activity_level=Sedentary', 'stress_level', 'hours_sleep_per_night']

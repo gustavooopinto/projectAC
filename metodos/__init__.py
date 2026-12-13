@@ -4,6 +4,7 @@ from .selecao import (kruskal_wallis, ranking_kruskal_wallis, curva_roc, auc, ra
                       correlacao, selecionar_features)
 from .reducao import pca, variancia_explicada, criterio_kaiser, grafico_scree, projetar_pca, lda, grafico_projecao
 from .registo import secao
-from .experiencias import avaliar_runs, resumo
+from .experiencias import reduzir, correr_experiencia, correr_grelha, grafico_grelha
 from .metricas import matriz_confusao, metricas_por_classe, roc_auc_macro, avaliar
 from .classificadores.minima_distancia import treinar_mdc, discriminantes_mdc, prever_mdc
+from .classificadores.fisher_lda import treinar_fisher_binario, treinar_fisher, prever_fisher

@@ -5,7 +5,8 @@ from metodos import (carregar_csv, preprocessar, separar_teste, normalizar, CLAS
                      pca, variancia_explicada, criterio_kaiser, grafico_scree, projetar_pca,
                      lda, grafico_projecao,
                      secao, correr_grelha, grafico_grelha,
-                     treinar_mdc, prever_mdc)
+                     treinar_mdc, prever_mdc,
+                     treinar_fisher, prever_fisher)
 
 PATH = os.path.dirname(os.path.abspath(__file__))
 FIG = os.path.join(PATH, "figuras")
@@ -74,14 +75,15 @@ if __name__ == "__main__":
     # 5. Classificadores: evolução do desempenho (30 runs treino/validação no desenvolvimento)
     conjuntos = {"todas": nomes}
     for n_top in [5, 8, 12, 20]:
-        for limiar in [0.9, 1.01]:            # 1.01 = sem remover features correlacionadas
+        for limiar in [None, 0.9]:            # None = sem remover features correlacionadas
             sel, _ = selecionar_features(rank_kw, R, nomes, n_top=n_top, limiar_corr=limiar)
-            conjuntos[f"kw{n_top}" + ("_corr0.9" if limiar < 1 else "")] = sel
+            conjuntos[f"kw{n_top}" + ("_corr0.9" if limiar else "")] = sel
     reducoes = [None, "pca_kaiser", "lda"]
 
     classificadores = {
         "Minimum Distance (Euclidean)": (lambda Xtr, ytr: treinar_mdc(Xtr, ytr, "euclidean"), prever_mdc),
         "Minimum Distance (Mahalanobis)": (lambda Xtr, ytr: treinar_mdc(Xtr, ytr, "mahalanobis"), prever_mdc),
+        "Fisher LDA": (treinar_fisher, prever_fisher),
     }
 
     with secao("classificadores", LOGS):

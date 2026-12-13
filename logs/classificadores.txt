@@ -1,0 +1,97 @@
+
+============================================================
+CLASSIFICADORES
+============================================================
+todas: 50 features
+kw5: 5 features
+kw5_corr0.9: 3 features
+kw8: 8 features
+kw8_corr0.9: 6 features
+kw12: 12 features
+kw12_corr0.9: 10 features
+kw20: 20 features
+kw20_corr0.9: 18 features
+
+  Minimum Distance (Euclidean)     todas                  none        F1 score 0.688 ± 0.008 | ROC-AUC 0.846
+  Minimum Distance (Euclidean)     todas                  pca_kaiser  F1 score 0.682 ± 0.007 | ROC-AUC 0.844
+  Minimum Distance (Euclidean)     todas                  lda         F1 score 0.629 ± 0.195 | ROC-AUC 0.793
+  Minimum Distance (Euclidean)     kw5                    none        F1 score 0.715 ± 0.008 | ROC-AUC 0.865
+  Minimum Distance (Euclidean)     kw5                    pca_kaiser  F1 score 0.718 ± 0.007 | ROC-AUC 0.865
+  Minimum Distance (Euclidean)     kw5                    lda         F1 score 0.727 ± 0.007 | ROC-AUC 0.878
+  Minimum Distance (Euclidean)     kw5_corr0.9            none        F1 score 0.692 ± 0.007 | ROC-AUC 0.853
+  Minimum Distance (Euclidean)     kw5_corr0.9            pca_kaiser  F1 score 0.588 ± 0.006 | ROC-AUC 0.810
+  Minimum Distance (Euclidean)     kw5_corr0.9            lda         F1 score 0.701 ± 0.009 | ROC-AUC 0.867
+  Minimum Distance (Euclidean)     kw8                    none        F1 score 0.707 ± 0.007 | ROC-AUC 0.858
+  Minimum Distance (Euclidean)     kw8                    pca_kaiser  F1 score 0.703 ± 0.007 | ROC-AUC 0.857
+  Minimum Distance (Euclidean)     kw8                    lda         F1 score 0.727 ± 0.008 | ROC-AUC 0.879
+  Minimum Distance (Euclidean)     kw8_corr0.9            none        F1 score 0.671 ± 0.006 | ROC-AUC 0.835
+  Minimum Distance (Euclidean)     kw8_corr0.9            pca_kaiser  F1 score 0.555 ± 0.007 | ROC-AUC 0.788
+  Minimum Distance (Euclidean)     kw8_corr0.9            lda         F1 score 0.699 ± 0.009 | ROC-AUC 0.868
+  Minimum Distance (Euclidean)     kw12                   none        F1 score 0.691 ± 0.006 | ROC-AUC 0.847
+  Minimum Distance (Euclidean)     kw12                   pca_kaiser  F1 score 0.688 ± 0.006 | ROC-AUC 0.846
+  Minimum Distance (Euclidean)     kw12                   lda         F1 score 0.729 ± 0.008 | ROC-AUC 0.880
+  Minimum Distance (Euclidean)     kw12_corr0.9           none        F1 score 0.646 ± 0.008 | ROC-AUC 0.818
+  Minimum Distance (Euclidean)     kw12_corr0.9           pca_kaiser  F1 score 0.531 ± 0.008 | ROC-AUC 0.772
+  Minimum Distance (Euclidean)     kw12_corr0.9           lda         F1 score 0.704 ± 0.010 | ROC-AUC 0.870
+  Minimum Distance (Euclidean)     kw20                   none        F1 score 0.689 ± 0.007 | ROC-AUC 0.847
+  Minimum Distance (Euclidean)     kw20                   pca_kaiser  F1 score 0.686 ± 0.007 | ROC-AUC 0.845
+  Minimum Distance (Euclidean)     kw20                   lda         F1 score 0.728 ± 0.008 | ROC-AUC 0.880
+  Minimum Distance (Euclidean)     kw20_corr0.9           none        F1 score 0.642 ± 0.009 | ROC-AUC 0.817
+  Minimum Distance (Euclidean)     kw20_corr0.9           pca_kaiser  F1 score 0.529 ± 0.008 | ROC-AUC 0.771
+  Minimum Distance (Euclidean)     kw20_corr0.9           lda         F1 score 0.702 ± 0.009 | ROC-AUC 0.869
+  Minimum Distance (Mahalanobis)   todas                  none        F1 score nan ± nan | ROC-AUC nan
+  Minimum Distance (Mahalanobis)   todas                  pca_kaiser  F1 score 0.725 ± 0.007 | ROC-AUC 0.875
+  Minimum Distance (Mahalanobis)   todas                  lda         F1 score nan ± nan | ROC-AUC nan
+  Minimum Distance (Mahalanobis)   kw5                    none        F1 score 0.729 ± 0.006 | ROC-AUC 0.878
+  Minimum Distance (Mahalanobis)   kw5                    pca_kaiser  F1 score 0.731 ± 0.007 | ROC-AUC 0.879
+  Minimum Distance (Mahalanobis)   kw5                    lda         F1 score 0.729 ± 0.006 | ROC-AUC 0.878
+  Minimum Distance (Mahalanobis)   kw5_corr0.9            none        F1 score 0.714 ± 0.008 | ROC-AUC 0.871
+  Minimum Distance (Mahalanobis)   kw5_corr0.9            pca_kaiser  F1 score 0.588 ± 0.006 | ROC-AUC 0.810
+  Minimum Distance (Mahalanobis)   kw5_corr0.9            lda         F1 score 0.714 ± 0.008 | ROC-AUC 0.871
+  Minimum Distance (Mahalanobis)   kw8                    none        F1 score 0.728 ± 0.007 | ROC-AUC 0.879
+  Minimum Distance (Mahalanobis)   kw8                    pca_kaiser  F1 score 0.726 ± 0.007 | ROC-AUC 0.877
+  Minimum Distance (Mahalanobis)   kw8                    lda         F1 score 0.728 ± 0.007 | ROC-AUC 0.879
+  Minimum Distance (Mahalanobis)   kw8_corr0.9            none        F1 score 0.711 ± 0.008 | ROC-AUC 0.872
+  Minimum Distance (Mahalanobis)   kw8_corr0.9            pca_kaiser  F1 score 0.546 ± 0.006 | ROC-AUC 0.798
+  Minimum Distance (Mahalanobis)   kw8_corr0.9            lda         F1 score 0.711 ± 0.008 | ROC-AUC 0.872
+  Minimum Distance (Mahalanobis)   kw12                   none        F1 score 0.726 ± 0.008 | ROC-AUC 0.879
+  Minimum Distance (Mahalanobis)   kw12                   pca_kaiser  F1 score 0.723 ± 0.007 | ROC-AUC 0.877
+  Minimum Distance (Mahalanobis)   kw12                   lda         F1 score 0.726 ± 0.008 | ROC-AUC 0.879
+  Minimum Distance (Mahalanobis)   kw12_corr0.9           none        F1 score 0.711 ± 0.008 | ROC-AUC 0.872
+  Minimum Distance (Mahalanobis)   kw12_corr0.9           pca_kaiser  F1 score 0.533 ± 0.007 | ROC-AUC 0.793
+  Minimum Distance (Mahalanobis)   kw12_corr0.9           lda         F1 score 0.711 ± 0.008 | ROC-AUC 0.872
+  Minimum Distance (Mahalanobis)   kw20                   none        F1 score 0.726 ± 0.008 | ROC-AUC 0.879
+  Minimum Distance (Mahalanobis)   kw20                   pca_kaiser  F1 score 0.723 ± 0.007 | ROC-AUC 0.876
+  Minimum Distance (Mahalanobis)   kw20                   lda         F1 score 0.726 ± 0.008 | ROC-AUC 0.879
+  Minimum Distance (Mahalanobis)   kw20_corr0.9           none        F1 score 0.710 ± 0.008 | ROC-AUC 0.872
+  Minimum Distance (Mahalanobis)   kw20_corr0.9           pca_kaiser  F1 score 0.534 ± 0.008 | ROC-AUC 0.793
+  Minimum Distance (Mahalanobis)   kw20_corr0.9           lda         F1 score 0.710 ± 0.008 | ROC-AUC 0.872
+  Fisher LDA                       todas                  none        F1 score nan ± nan | ROC-AUC nan
+  Fisher LDA                       todas                  pca_kaiser  F1 score 0.730 ± 0.006 | ROC-AUC 0.798
+  Fisher LDA                       todas                  lda         F1 score nan ± nan | ROC-AUC nan
+  Fisher LDA                       kw5                    none        F1 score 0.735 ± 0.006 | ROC-AUC 0.806
+  Fisher LDA                       kw5                    pca_kaiser  F1 score 0.735 ± 0.006 | ROC-AUC 0.775
+  Fisher LDA                       kw5                    lda         F1 score 0.736 ± 0.006 | ROC-AUC 0.783
+  Fisher LDA                       kw5_corr0.9            none        F1 score 0.722 ± 0.007 | ROC-AUC 0.770
+  Fisher LDA                       kw5_corr0.9            pca_kaiser  F1 score 0.588 ± 0.006 | ROC-AUC 0.745
+  Fisher LDA                       kw5_corr0.9            lda         F1 score 0.721 ± 0.007 | ROC-AUC 0.780
+  Fisher LDA                       kw8                    none        F1 score 0.739 ± 0.007 | ROC-AUC 0.807
+  Fisher LDA                       kw8                    pca_kaiser  F1 score 0.731 ± 0.006 | ROC-AUC 0.780
+  Fisher LDA                       kw8                    lda         F1 score 0.739 ± 0.006 | ROC-AUC 0.792
+  Fisher LDA                       kw8_corr0.9            none        F1 score 0.719 ± 0.007 | ROC-AUC 0.782
+  Fisher LDA                       kw8_corr0.9            pca_kaiser  F1 score 0.549 ± 0.006 | ROC-AUC 0.760
+  Fisher LDA                       kw8_corr0.9            lda         F1 score 0.720 ± 0.007 | ROC-AUC 0.793
+  Fisher LDA                       kw12                   none        F1 score 0.738 ± 0.007 | ROC-AUC 0.805
+  Fisher LDA                       kw12                   pca_kaiser  F1 score 0.731 ± 0.005 | ROC-AUC 0.785
+  Fisher LDA                       kw12                   lda         F1 score 0.739 ± 0.006 | ROC-AUC 0.805
+  Fisher LDA                       kw12_corr0.9           none        F1 score 0.722 ± 0.007 | ROC-AUC 0.792
+  Fisher LDA                       kw12_corr0.9           pca_kaiser  F1 score 0.538 ± 0.006 | ROC-AUC 0.755
+  Fisher LDA                       kw12_corr0.9           lda         F1 score 0.720 ± 0.007 | ROC-AUC 0.812
+  Fisher LDA                       kw20                   none        F1 score 0.736 ± 0.007 | ROC-AUC 0.806
+  Fisher LDA                       kw20                   pca_kaiser  F1 score 0.730 ± 0.005 | ROC-AUC 0.783
+  Fisher LDA                       kw20                   lda         F1 score 0.737 ± 0.006 | ROC-AUC 0.818
+  Fisher LDA                       kw20_corr0.9           none        F1 score 0.721 ± 0.008 | ROC-AUC 0.794
+  Fisher LDA                       kw20_corr0.9           pca_kaiser  F1 score 0.539 ± 0.007 | ROC-AUC 0.750
+  Fisher LDA                       kw20_corr0.9           lda         F1 score 0.719 ± 0.007 | ROC-AUC 0.816
+
+Melhor (F1 score médio): Fisher LDA | kw8 | lda -> F1 score 0.739 ± 0.006
