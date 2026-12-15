@@ -1,0 +1,19 @@
+
+============================================================
+ADABOOST
+============================================================
+weak learners=  1: Error 28.96 ± 0.63 %
+weak learners=  5: Error 25.30 ± 0.72 %
+weak learners= 10: Error 24.91 ± 0.87 %
+weak learners= 25: Error 23.29 ± 0.77 %
+weak learners= 50: Error 22.73 ± 0.76 %
+weak learners=100: Error 22.34 ± 0.75 %
+weak learners=200: Error 22.22 ± 0.59 %
+Melhor número de weak learners (menor erro médio): 200
+
+  AdaBoost (200 stumps)            kw3                    none        F1 score 0.722 ± 0.006 | ROC-AUC 0.814
+  AdaBoost (200 stumps)            kw3                    lda         F1 score 0.724 ± 0.008 | ROC-AUC 0.809
+  AdaBoost (200 stumps)            kw8                    none        F1 score 0.723 ± 0.006 | ROC-AUC 0.792
+  AdaBoost (200 stumps)            kw8                    lda         F1 score 0.739 ± 0.007 | ROC-AUC 0.817
+  AdaBoost (200 stumps)            kw12                   none        F1 score 0.723 ± 0.005 | ROC-AUC 0.800
+  AdaBoost (200 stumps)            kw12                   lda         F1 score 0.736 ± 0.007 | ROC-AUC 0.814

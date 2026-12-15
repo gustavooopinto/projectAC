@@ -1,0 +1,40 @@
+
+============================================================
+ARVORE
+============================================================
+max depth=   1: Error 30.94 ± 0.80 %
+max depth=   2: Error 24.54 ± 0.66 %
+max depth=   3: Error 24.49 ± 0.67 %
+max depth=   4: Error 23.02 ± 0.77 %
+max depth=   5: Error 22.82 ± 0.65 %
+max depth=   6: Error 22.97 ± 0.65 %
+max depth=   8: Error 23.54 ± 0.64 %
+max depth=  10: Error 25.13 ± 0.69 %
+max depth=  12: Error 26.33 ± 0.74 %
+max depth=  15: Error 27.30 ± 0.74 %
+max depth=None: Error 27.53 ± 0.69 %
+Melhor profundidade (menor erro médio): 5
+
+Árvore treinada no conjunto de desenvolvimento (primeiros 3 níveis, features normalizadas):
+fasting_blood_sugar <= 0.300  (iGain=0.368, n=10500)
+|   fasting_blood_sugar <= -0.347  (iGain=0.120, n=7078)
+|   |   fasting_blood_sugar <= -0.735  (iGain=0.033, n=3903)
+|   |   |   -> Low (n=2124, Low=0.99 Moderate=0.01 High=0.00)
+|   |   fasting_blood_sugar >  -0.735
+|   |   |   -> Low (n=1779, Low=0.91 Moderate=0.09 High=0.00)
+|   fasting_blood_sugar >  -0.347
+|   |   age <= 0.113  (iGain=0.052, n=3175)
+|   |   |   -> Low (n=1493, Low=0.78 Moderate=0.21 High=0.01)
+|   |   age >  0.113
+|   |   |   -> Low (n=1682, Low=0.53 Moderate=0.42 High=0.04)
+fasting_blood_sugar >  0.300
+|   fasting_blood_sugar <= 1.231  (iGain=0.239, n=3422)
+|   |   hba1c_level <= 0.802  (iGain=0.085, n=2405)
+|   |   |   -> Moderate (n=1541, Low=0.29 Moderate=0.55 High=0.16)
+|   |   hba1c_level >  0.802
+|   |   |   -> Moderate (n=864, Low=0.08 Moderate=0.49 High=0.43)
+|   fasting_blood_sugar >  1.231
+|   |   fasting_blood_sugar <= 1.878  (iGain=0.104, n=1017)
+|   |   |   -> High (n=550, Low=0.02 Moderate=0.24 High=0.74)
+|   |   fasting_blood_sugar >  1.878
+|   |   |   -> High (n=467, Low=0.00 Moderate=0.01 High=0.99)

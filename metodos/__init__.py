@@ -14,3 +14,5 @@ from .classificadores.svm import (simplifiedSMO, kernel, treinar_svm_binario, de
                                   prever_svm, procurar_svm, grafico_mapa_erro, grafico_erro_C)
 from .classificadores.arvore import (entropia, melhor_divisao, treinar_arvore, prever_arvore, texto_arvore,
                                      procurar_profundidade, grafico_profundidade)
+from .classificadores.adaboost import (treinar_stump, prever_stump, treinar_adaboost, prever_adaboost,
+                                       procurar_n_learners, grafico_n_learners)

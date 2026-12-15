@@ -12,7 +12,8 @@ from metodos import (carregar_csv, preprocessar, separar_teste, normalizar, CLAS
                      treinar_bayes, prever_bayes,
                      treinar_knn, prever_knn, procurar_k, grafico_k,
                      treinar_svm, prever_svm, procurar_svm, grafico_mapa_erro, grafico_erro_C,
-                     treinar_arvore, prever_arvore, texto_arvore, procurar_profundidade, grafico_profundidade)
+                     treinar_arvore, prever_arvore, texto_arvore, procurar_profundidade, grafico_profundidade,
+                     treinar_adaboost, prever_adaboost, procurar_n_learners, grafico_n_learners)
 
 PATH = os.path.dirname(os.path.abspath(__file__))
 FIG = os.path.join(PATH, "figuras")
@@ -128,7 +129,7 @@ if __name__ == "__main__":
         print()
         df_res = correr_grelha(classificadores, conjuntos, reducoes, X, y, idx_dev, len(CLASSES))
 
-    # 5b. SVM (à mão, a partir do GivenCode): procura de C e gamma como na PL10, 10 runs
+    # 5c. SVM (à mão, a partir do GivenCode): procura de C e gamma como na PL10, 10 runs
     with secao("svm", LOGS):
         Xsvm = X[escolhidas].values
         Cs_lin = [2.0 ** e for e in [-20, -12, -4, 4, 12, 20]]
@@ -171,9 +172,23 @@ if __name__ == "__main__":
         print()
         df_svm = correr_grelha(svms, conj_svm, [None, "lda"], X, y, idx_dev, len(CLASSES), n_runs=10)
 
-    # 5c. Tabela e gráficos com todos os classificadores
+    # 5d. AdaBoost: escolha do número de weak learners (30 runs, menor erro médio na validação)
+    with secao("adaboost", LOGS):
+        ns = [1, 5, 10, 25, 50, 100, 200]
+        erros = procurar_n_learners(X[escolhidas].values, y, idx_dev, ns)
+        for n, m, dp in zip(ns, erros.mean(axis=0), erros.std(axis=0)):
+            print(f"weak learners={n:3d}: Error {m:.2f} ± {dp:.2f} %")
+        n_best = ns[int(np.argmin(erros.mean(axis=0)))]
+        print(f"Melhor número de weak learners (menor erro médio): {n_best}")
+        grafico_n_learners(ns, erros, os.path.join(FIG, "classificadores"))
+        ada = {f"AdaBoost ({n_best} stumps)": (lambda Xtr, ytr: treinar_adaboost(Xtr, ytr, n_best), prever_adaboost)}
+        conj_ada = {k: conjuntos[k] for k in ["kw3", "kw8", "kw12"]}
+        print()
+        df_ada = correr_grelha(ada, conj_ada, [None, "lda"], X, y, idx_dev, len(CLASSES))
+
+    # 5e. Tabela e gráficos com todos os classificadores
     with secao("resumo", LOGS):
-        df_res = pd.concat([df_res, df_svm], ignore_index=True)
+        df_res = pd.concat([df_res, df_svm, df_ada], ignore_index=True)
         df_res.to_csv(os.path.join(RES, "evolucao.csv"), index=False)
         grafico_grelha(df_res, "f1", os.path.join(FIG, "classificadores"), "evolucao_f1.png")
         grafico_grelha(df_res, "roc_auc", os.path.join(FIG, "classificadores"), "evolucao_roc_auc.png")
