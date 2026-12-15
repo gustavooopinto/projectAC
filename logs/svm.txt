@@ -1,0 +1,36 @@
+
+============================================================
+SVM
+============================================================
+(procura lida de /home/gustavo/UC/2Mano/projectAC/resultados/svm_procura.npz)
+SVM linear - Error (%) por C:
+  C=2^-20: 40.97 ± 1.08
+  C=2^-12: 39.71 ± 0.73
+  C=2^ -4: 21.15 ± 0.48
+  C=2^  4: 24.05 ± 2.05
+  C=2^ 12: 38.64 ± 11.14
+  C=2^ 20: 38.64 ± 11.14
+
+SVM RBF - Error médio (%) (linhas: gamma, colunas: C):
+            C=2^-10  C=2^-3   C=2^4    C=2^11   C=2^18   C=2^25  
+  g=2^-25      39.71     39.71     39.71     39.71     21.51     21.50
+  g=2^-20      39.71     39.71     39.71     24.27     21.16     32.07
+  g=2^-15      39.71     39.71     36.55     21.11     24.13     33.48
+  g=2^-10      39.71     39.71     21.15     22.32     33.71     33.71
+  g=2^-5       39.71     24.18     22.59     29.39     29.39     29.39
+  g=2^0        39.71     39.71     38.36     38.36     38.36     38.36
+
+Melhor linear: C=2^-4 | Melhor RBF: C=2^11, gamma=2^-15
+
+  SVM linear (C=2^-4)              kw3                    none        F1 score 0.726 ± 0.007 | ROC-AUC 0.819
+  SVM linear (C=2^-4)              kw3                    lda         F1 score 0.725 ± 0.008 | ROC-AUC 0.823
+  SVM linear (C=2^-4)              kw8                    none        F1 score 0.737 ± 0.007 | ROC-AUC 0.812
+  SVM linear (C=2^-4)              kw8                    lda         F1 score 0.741 ± 0.005 | ROC-AUC 0.815
+  SVM linear (C=2^-4)              kw12                   none        F1 score 0.732 ± 0.007 | ROC-AUC 0.803
+  SVM linear (C=2^-4)              kw12                   lda         F1 score 0.740 ± 0.005 | ROC-AUC 0.813
+  SVM RBF (C=2^11, g=2^-15)        kw3                    none        F1 score 0.727 ± 0.007 | ROC-AUC 0.811
+  SVM RBF (C=2^11, g=2^-15)        kw3                    lda         F1 score 0.726 ± 0.008 | ROC-AUC 0.834
+  SVM RBF (C=2^11, g=2^-15)        kw8                    none        F1 score 0.737 ± 0.007 | ROC-AUC 0.803
+  SVM RBF (C=2^11, g=2^-15)        kw8                    lda         F1 score 0.742 ± 0.005 | ROC-AUC 0.817
+  SVM RBF (C=2^11, g=2^-15)        kw12                   none        F1 score 0.736 ± 0.007 | ROC-AUC 0.805
+  SVM RBF (C=2^11, g=2^-15)        kw12                   lda         F1 score 0.743 ± 0.004 | ROC-AUC 0.825

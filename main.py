@@ -1,5 +1,6 @@
 import os
 import numpy as np
+import pandas as pd
 from metodos import (carregar_csv, preprocessar, separar_teste, normalizar, CLASSES,
                      analise_exploratoria,
                      ranking_kruskal_wallis, ranking_roc_auc, correlacao, selecionar_features,
@@ -9,12 +10,17 @@ from metodos import (carregar_csv, preprocessar, separar_teste, normalizar, CLAS
                      treinar_mdc, prever_mdc,
                      treinar_fisher, prever_fisher,
                      treinar_bayes, prever_bayes,
-                     treinar_knn, prever_knn, procurar_k, grafico_k)
+                     treinar_knn, prever_knn, procurar_k, grafico_k,
+                     treinar_svm, prever_svm, procurar_svm, grafico_mapa_erro, grafico_erro_C)
 
 PATH = os.path.dirname(os.path.abspath(__file__))
 FIG = os.path.join(PATH, "figuras")
 LOGS = os.path.join(PATH, "logs")
 RES = os.path.join(PATH, "resultados")
+
+# A procura do SVM demora ~25 min: fica gravada em resultados/svm_procura.npz e só
+# volta a correr se este ficheiro for apagado ou REFAZER_SVM = True
+REFAZER_SVM = False
 
 if __name__ == "__main__":
     df = carregar_csv(os.path.join(PATH, "dataset", "diabetes_risk.csv"))
@@ -106,10 +112,56 @@ if __name__ == "__main__":
             print(f"{nome}: {len(cols)} features")
         print()
         df_res = correr_grelha(classificadores, conjuntos, reducoes, X, y, idx_dev, len(CLASSES))
+
+    # 5b. SVM (à mão, a partir do GivenCode): procura de C e gamma como na PL10, 10 runs
+    with secao("svm", LOGS):
+        Xsvm = X[escolhidas].values
+        Cs_lin = [2.0 ** e for e in [-20, -12, -4, 4, 12, 20]]
+        Cs_rbf = [2.0 ** e for e in [-10, -3, 4, 11, 18, 25]]
+        gammas = [2.0 ** e for e in [-25, -20, -15, -10, -5, 0]]
+        cache = os.path.join(RES, "svm_procura.npz")
         os.makedirs(RES, exist_ok=True)
+        if REFAZER_SVM or not os.path.exists(cache):
+            erros_lin = procurar_svm(Xsvm, y, idx_dev, Cs_lin, [1.0], "linear")
+            erros_rbf = procurar_svm(Xsvm, y, idx_dev, Cs_rbf, gammas, "rbf")
+            np.savez(cache, erros_lin=erros_lin, erros_rbf=erros_rbf)
+        else:
+            print(f"(procura lida de {cache})")
+            d = np.load(cache)
+            erros_lin, erros_rbf = d["erros_lin"], d["erros_rbf"]
+
+        print("SVM linear - Error (%) por C:")
+        for C, m, dp in zip(Cs_lin, erros_lin[:, 0, :].mean(axis=0), erros_lin[:, 0, :].std(axis=0)):
+            print(f"  C=2^{int(np.log2(C)):3d}: {m:.2f} ± {dp:.2f}")
+        C_lin = Cs_lin[int(np.argmin(erros_lin[:, 0, :].mean(axis=0)))]
+
+        print("\nSVM RBF - Error médio (%) (linhas: gamma, colunas: C):")
+        media = erros_rbf.mean(axis=0)
+        print("            " + " ".join(f"C=2^{int(np.log2(C)):<4d}" for C in Cs_rbf))
+        for g, linha in zip(gammas, media):
+            print(f"  g=2^{int(np.log2(g)):<4d} " + " ".join(f"{v:9.2f}" for v in linha))
+        a, c = np.unravel_index(np.argmin(media), media.shape)
+        g_rbf, C_rbf = gammas[a], Cs_rbf[c]
+        print(f"\nMelhor linear: C=2^{int(np.log2(C_lin))} | Melhor RBF: C=2^{int(np.log2(C_rbf))}, gamma=2^{int(np.log2(g_rbf))}")
+        grafico_erro_C(erros_lin, Cs_lin, os.path.join(FIG, "classificadores"), "svm_linear_erro_C.png")
+        grafico_mapa_erro(erros_rbf, Cs_rbf, gammas, os.path.join(FIG, "classificadores"), "svm_rbf_mapa_erro.png")
+
+        svms = {
+            f"SVM linear (C=2^{int(np.log2(C_lin))})":
+                (lambda Xtr, ytr: treinar_svm(Xtr, ytr, C_lin, "linear"), prever_svm),
+            f"SVM RBF (C=2^{int(np.log2(C_rbf))}, g=2^{int(np.log2(g_rbf))})":
+                (lambda Xtr, ytr: treinar_svm(Xtr, ytr, C_rbf, "rbf", g_rbf), prever_svm),
+        }
+        conj_svm = {k: conjuntos[k] for k in ["kw3", "kw8", "kw12"]}
+        print()
+        df_svm = correr_grelha(svms, conj_svm, [None, "lda"], X, y, idx_dev, len(CLASSES), n_runs=10)
+
+    # 5c. Tabela e gráficos com todos os classificadores
+    with secao("resumo", LOGS):
+        df_res = pd.concat([df_res, df_svm], ignore_index=True)
         df_res.to_csv(os.path.join(RES, "evolucao.csv"), index=False)
         grafico_grelha(df_res, "f1", os.path.join(FIG, "classificadores"), "evolucao_f1.png")
         grafico_grelha(df_res, "roc_auc", os.path.join(FIG, "classificadores"), "evolucao_roc_auc.png")
         melhor = df_res.loc[df_res["f1_media"].idxmax()]
-        print(f"\nMelhor (F1 score médio): {melhor['classificador']} | {melhor['features']} | "
+        print(f"Melhor (F1 score médio): {melhor['classificador']} | {melhor['features']} | "
               f"{melhor['reducao']} -> F1 score {melhor['f1_media']:.3f} ± {melhor['f1_desvio']:.3f}")

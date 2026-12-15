@@ -10,3 +10,5 @@ from .classificadores.minima_distancia import treinar_mdc, discriminantes_mdc, p
 from .classificadores.fisher_lda import treinar_fisher_binario, treinar_fisher, prever_fisher
 from .classificadores.bayes import treinar_bayes, pdf_gaussiana, prever_bayes
 from .classificadores.knn import treinar_knn, vizinhos, votar, prever_knn, procurar_k, grafico_k
+from .classificadores.svm import (simplifiedSMO, kernel, treinar_svm_binario, decisao_svm_binario, treinar_svm,
+                                  prever_svm, procurar_svm, grafico_mapa_erro, grafico_erro_C)
