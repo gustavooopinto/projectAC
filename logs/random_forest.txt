@@ -1,0 +1,20 @@
+
+============================================================
+RANDOM_FOREST
+============================================================
+trees=  1: Error 30.00 ± 0.86 %
+trees=  5: Error 25.19 ± 0.80 %
+trees= 10: Error 23.65 ± 0.56 %
+trees= 25: Error 22.41 ± 0.54 %
+trees= 50: Error 21.83 ± 0.60 %
+trees=100: Error 21.63 ± 0.55 %
+trees=200: Error 21.48 ± 0.52 %
+trees=500: Error 21.43 ± 0.55 %
+Melhor número de árvores (menor erro médio): 500
+
+  Random Forest (500 trees)        kw3                    none        F1 score 0.689 ± 0.006 | ROC-AUC 0.885
+  Random Forest (500 trees)        kw3                    lda         F1 score 0.687 ± 0.008 | ROC-AUC 0.884
+  Random Forest (500 trees)        kw8                    none        F1 score 0.732 ± 0.008 | ROC-AUC 0.909
+  Random Forest (500 trees)        kw8                    lda         F1 score 0.710 ± 0.007 | ROC-AUC 0.896
+  Random Forest (500 trees)        kw12                   none        F1 score 0.733 ± 0.007 | ROC-AUC 0.910
+  Random Forest (500 trees)        kw12                   lda         F1 score 0.707 ± 0.007 | ROC-AUC 0.896

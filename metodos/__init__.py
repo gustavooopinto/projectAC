@@ -16,3 +16,5 @@ from .classificadores.arvore import (entropia, melhor_divisao, treinar_arvore, p
                                      procurar_profundidade, grafico_profundidade)
 from .classificadores.adaboost import (treinar_stump, prever_stump, treinar_adaboost, prever_adaboost,
                                        procurar_n_learners, grafico_n_learners)
+from .classificadores.random_forest import (treinar_random_forest, prever_random_forest, procurar_n_arvores,
+                                            grafico_n_arvores)
