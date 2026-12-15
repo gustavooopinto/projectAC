@@ -2,7 +2,6 @@
 ============================================================
 SVM
 ============================================================
-(procura lida de /home/gustavo/UC/2Mano/projectAC/resultados/svm_procura.npz)
 SVM linear - Error (%) por C:
   C=2^-20: 40.97 ± 1.08
   C=2^-12: 39.71 ± 0.73

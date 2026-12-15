@@ -11,7 +11,8 @@ from metodos import (carregar_csv, preprocessar, separar_teste, normalizar, CLAS
                      treinar_fisher, prever_fisher,
                      treinar_bayes, prever_bayes,
                      treinar_knn, prever_knn, procurar_k, grafico_k,
-                     treinar_svm, prever_svm, procurar_svm, grafico_mapa_erro, grafico_erro_C)
+                     treinar_svm, prever_svm, procurar_svm, grafico_mapa_erro, grafico_erro_C,
+                     treinar_arvore, prever_arvore, texto_arvore, procurar_profundidade, grafico_profundidade)
 
 PATH = os.path.dirname(os.path.abspath(__file__))
 FIG = os.path.join(PATH, "figuras")
@@ -99,12 +100,26 @@ if __name__ == "__main__":
         print(f"Melhor k (menor erro médio): {k_best}")
         grafico_k(ks, erros, os.path.join(FIG, "classificadores"))
 
+    # 5b. Decision Tree: escolha da profundidade máxima (30 runs, menor erro médio na validação)
+    with secao("arvore", LOGS):
+        profs = [1, 2, 3, 4, 5, 6, 8, 10, 12, 15, None]
+        erros = procurar_profundidade(X[escolhidas].values, y, idx_dev, profs)
+        for p_, m, dp in zip(profs, erros.mean(axis=0), erros.std(axis=0)):
+            print(f"max depth={str(p_):>4s}: Error {m:.2f} ± {dp:.2f} %")
+        prof_best = profs[int(np.argmin(erros.mean(axis=0)))]
+        print(f"Melhor profundidade (menor erro médio): {prof_best}")
+        grafico_profundidade(profs, erros, os.path.join(FIG, "classificadores"))
+        Xd = normalizar(X[escolhidas].values[idx_dev])[0]
+        print("\nÁrvore treinada no conjunto de desenvolvimento (primeiros 3 níveis, features normalizadas):")
+        print(texto_arvore(treinar_arvore(Xd, y[idx_dev], prof_best), escolhidas, CLASSES, 3))
+
     classificadores = {
         "Minimum Distance (Euclidean)": (lambda Xtr, ytr: treinar_mdc(Xtr, ytr, "euclidean"), prever_mdc),
         "Minimum Distance (Mahalanobis)": (lambda Xtr, ytr: treinar_mdc(Xtr, ytr, "mahalanobis"), prever_mdc),
         "Fisher LDA": (treinar_fisher, prever_fisher),
         "Bayes": (treinar_bayes, prever_bayes),
         f"kNN (k={k_best})": (lambda Xtr, ytr: treinar_knn(Xtr, ytr, k_best), prever_knn),
+        f"Decision Tree (depth={prof_best})": (lambda Xtr, ytr: treinar_arvore(Xtr, ytr, prof_best), prever_arvore),
     }
 
     with secao("classificadores", LOGS):
