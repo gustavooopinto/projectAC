@@ -14,7 +14,11 @@ from metodos import (carregar_csv, preprocessar, separar_teste, normalizar, CLAS
                      treinar_svm, prever_svm, procurar_svm, grafico_mapa_erro, grafico_erro_C,
                      treinar_arvore, prever_arvore, texto_arvore, procurar_profundidade, grafico_profundidade,
                      treinar_adaboost, prever_adaboost, procurar_n_learners, grafico_n_learners,
-                     treinar_random_forest, prever_random_forest, procurar_n_arvores, grafico_n_arvores)
+                     treinar_random_forest, prever_random_forest, procurar_n_arvores, grafico_n_arvores,
+                     melhores_configuracoes, avaliar_teste_todos, imprimir_por_classe, grafico_matriz_confusao,
+                     grafico_teste,
+                     risco_latente, teto_desempenho, erros_vs_distancia, erros_vs_em_falta, erros_comuns,
+                     comparar_erradas, grafico_latente, grafico_erros_scatter)
 
 PATH = os.path.dirname(os.path.abspath(__file__))
 FIG = os.path.join(PATH, "figuras")
@@ -211,3 +215,75 @@ if __name__ == "__main__":
         melhor = df_res.loc[df_res["f1_media"].idxmax()]
         print(f"Melhor (F1 score médio): {melhor['classificador']} | {melhor['features']} | "
               f"{melhor['reducao']} -> F1 score {melhor['f1_media']:.3f} ± {melhor['f1_desvio']:.3f}")
+
+    # 6. Avaliação final: melhor configuração de cada classificador (escolhida na validação),
+    #    treinada no desenvolvimento inteiro e avaliada uma única vez no teste
+    todos = {**classificadores, **svms, **ada, **rf}
+    with secao("teste", LOGS):
+        melhores = melhores_configuracoes(df_res)
+        df_teste, previsoes, matrizes = avaliar_teste_todos(todos, melhores, conjuntos, X, y, idx_dev, idx_teste,
+                                                            len(CLASSES))
+        df_teste.to_csv(os.path.join(RES, "teste.csv"), index=False)
+        print(f"Teste: {len(idx_teste)} amostras\n")
+        print(f"  {'classificador':32s} {'features':8s} {'reducao':11s} {'F1 score (val)':>16s} {'F1 score (teste)':>17s}"
+              f" {'Accuracy (teste)':>17s} {'ROC-AUC (teste)':>16s}")
+        for _, r in df_teste.iterrows():
+            print(f"  {r['classificador']:32s} {r['features']:8s} {r['reducao']:11s} "
+                  f"{r['f1_validacao']:.3f} ± {r['f1_validacao_desvio']:.3f}    {r['f1_teste']:17.3f}"
+                  f" {r['accuracy_teste']:17.3f} {r['roc_auc_teste']:16.3f}")
+        final = melhores.loc[melhores["f1_media"].idxmax(), "classificador"]
+        r = df_teste.set_index("classificador").loc[final]
+        print(f"\nModelo final (escolhido na validação): {final} | {r['features']} | {r['reducao']}")
+        for k, nome in [("accuracy", "Accuracy"), ("sensitivity", "Sensitivity"), ("specificity", "Specificity"),
+                        ("precision", "Precision"), ("f1", "F1 score"), ("roc_auc", "ROC-AUC")]:
+            print(f"  {nome:12s} {r[k + '_teste']:.3f}")
+        print("\nMatriz de confusão no teste (linhas: classe verdadeira, colunas: prevista):")
+        print(pd.DataFrame(matrizes[final], index=CLASSES, columns=CLASSES).to_string())
+        print("\nMétricas por classe no teste:")
+        imprimir_por_classe(matrizes[final], CLASSES)
+        grafico_matriz_confusao(matrizes[final], CLASSES, os.path.join(FIG, "teste"), "matriz_confusao.png",
+                                f"{final} - test set")
+        grafico_teste(df_teste, "f1", os.path.join(FIG, "teste"), "validacao_vs_teste_f1.png")
+        grafico_teste(df_teste, "roc_auc", os.path.join(FIG, "teste"), "validacao_vs_teste_roc_auc.png")
+
+    # 7. Análise de erros do modelo final no teste
+    with secao("analise_erros", LOGS):
+        y_teste, y_pred = y[idx_teste], previsoes[final]
+        df_te = df.iloc[idx_teste].reset_index(drop=True)
+        print(f"Erradas: {np.sum(y_pred != y_teste)} de {len(y_teste)}")
+        M = matrizes[final]
+        print(f"Entre classes vizinhas (Low<->Moderate, Moderate<->High): {M[0, 1] + M[1, 0] + M[1, 2] + M[2, 1]}"
+              f" | Low<->High: {M[0, 2] + M[2, 0]}")
+
+        print("\nMédia das features mais importantes nas amostras certas e erradas de cada classe:")
+        feats = ["fasting_blood_sugar", "hba1c_level", "age", "bmi"]
+        print(comparar_erradas(df_te, y_pred, y_teste, feats, CLASSES).round(2).to_string(index=False))
+        grafico_erros_scatter(df_te, y_teste, y_pred, CLASSES, "fasting_blood_sugar", "hba1c_level",
+                              os.path.join(FIG, "analise_erros"), "erros_fbs_hba1c.png")
+
+        print("\nErro (%) nas amostras com e sem valores em falta:")
+        print(erros_vs_em_falta(df_te, y_pred, y_teste,
+                                ["smoking_status", "alcohol_consumption", "income_bracket"]).round(2).to_string(index=False))
+
+        ec = erros_comuns(previsoes, y_teste)
+        print(f"\nNúmero de classificadores (de {len(previsoes)}) que erram cada amostra do teste:")
+        for n, c in enumerate(np.bincount(ec, minlength=len(previsoes) + 1)):
+            print(f"  {n:2d}: {c:5d} amostras")
+
+        # Causa dos erros: o target vem de uma fórmula + ruído (dataset/generate_dataset.py)
+        r_lat = risco_latente(df)
+        m_or, M_or, lim = teto_desempenho(r_lat, y, idx_dev, idx_teste, len(CLASSES))
+        print("\nOráculo que conhece a fórmula do target sem ruído (limiares no desenvolvimento, avaliado no teste):")
+        print(f"  Accuracy {m_or['accuracy']:.3f} | F1 score {m_or['f1']:.3f} | "
+              f"Sensitivity {m_or['sensitivity']:.3f} | Precision {m_or['precision']:.3f}")
+        print(pd.DataFrame(M_or, index=CLASSES, columns=CLASSES).to_string())
+        y_or = np.searchsorted(lim, r_lat[idx_teste])
+        errados = y_pred != y_teste
+        print(f"Erros do modelo final que o oráculo também erra: {100 * np.mean(y_or[errados] != y_teste[errados]):.1f}%")
+        tab, dist = erros_vs_distancia(r_lat[idx_teste], y_pred, y_teste, lim)
+        print("\nErro (%) do modelo final pela distância do risco latente ao limiar de classe mais próximo:")
+        print(tab.round(2).to_string(index=False))
+        print(f"Distância média ao limiar: amostras que todos erram {dist[ec == len(previsoes)].mean():.2f} | "
+              f"amostras que todos acertam {dist[ec == 0].mean():.2f}")
+        grafico_latente(r_lat[idx_teste], y_teste, y_pred, lim, CLASSES, os.path.join(FIG, "analise_erros"),
+                        "risco_latente.png")

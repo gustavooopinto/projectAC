@@ -18,3 +18,8 @@ from .classificadores.adaboost import (treinar_stump, prever_stump, treinar_adab
                                        procurar_n_learners, grafico_n_learners)
 from .classificadores.random_forest import (treinar_random_forest, prever_random_forest, procurar_n_arvores,
                                             grafico_n_arvores)
+from .teste import (melhores_configuracoes, avaliar_teste, avaliar_teste_todos, imprimir_por_classe,
+                    grafico_matriz_confusao, grafico_teste)
+from .analise_erros import (risco_latente, limiares_latentes, prever_latente, teto_desempenho, erros_vs_distancia,
+                            erros_vs_em_falta, erros_comuns, comparar_erradas, grafico_latente,
+                            grafico_erros_scatter)

@@ -1,0 +1,37 @@
+
+============================================================
+TESTE
+============================================================
+Teste: 4500 amostras
+
+  classificador                    features reducao       F1 score (val)  F1 score (teste)  Accuracy (teste)  ROC-AUC (teste)
+  Minimum Distance (Euclidean)     kw3      pca_kaiser  0.730 ± 0.006                0.735             0.755            0.876
+  Minimum Distance (Mahalanobis)   kw5      pca_kaiser  0.731 ± 0.007                0.734             0.753            0.878
+  Fisher LDA                       kw8      lda         0.739 ± 0.006                0.748             0.764            0.778
+  Bayes                            kw8      lda         0.745 ± 0.008                0.748             0.790            0.916
+  kNN (k=23)                       kw20     lda         0.738 ± 0.008                0.739             0.782            0.908
+  Decision Tree (depth=5)          kw8      lda         0.742 ± 0.007                0.749             0.794            0.915
+  SVM linear (C=2^-4)              kw8      lda         0.741 ± 0.005                0.742             0.792            0.830
+  SVM RBF (C=2^11, g=2^-15)        kw12     lda         0.743 ± 0.004                0.740             0.791            0.853
+  AdaBoost (200 stumps)            kw8      lda         0.739 ± 0.007                0.745             0.792            0.823
+  Random Forest (500 trees)        kw12     none        0.733 ± 0.007                0.740             0.788            0.913
+
+Modelo final (escolhido na validação): Bayes | kw8 | lda
+  Accuracy     0.790
+  Sensitivity  0.731
+  Specificity  0.878
+  Precision    0.778
+  F1 score     0.748
+  ROC-AUC      0.916
+
+Matriz de confusão no teste (linhas: classe verdadeira, colunas: prevista):
+           Low  Moderate  High
+Low       2368       327     1
+Moderate   332       745    57
+High         7       223   440
+
+Métricas por classe no teste:
+              Sensitivity  Specificity  Precision  F1 score
+  Low               0.878        0.812      0.875     0.877
+  Moderate          0.657        0.837      0.575     0.613
+  High              0.657        0.985      0.884     0.753
