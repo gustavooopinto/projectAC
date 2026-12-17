@@ -37,20 +37,3 @@ Número de classificadores (de 10) que erram cada amostra do teste:
    8:    92 amostras
    9:   114 amostras
   10:   467 amostras
-
-Oráculo que conhece a fórmula do target sem ruído (limiares no desenvolvimento, avaliado no teste):
-  Accuracy 0.789 | F1 score 0.747 | Sensitivity 0.749 | Precision 0.745
-           Low  Moderate  High
-Low       2354       333     9
-Moderate   306       678   150
-High         5       145   520
-Erros do modelo final que o oráculo também erra: 85.1%
-
-Erro (%) do modelo final pela distância do risco latente ao limiar de classe mais próximo:
-    distancia   n  erro_%
- [0.00, 0.51] 900   43.56
- [0.51, 1.02] 900   36.67
- [1.02, 1.86] 900   20.44
- [1.86, 3.48] 900    4.56
-[3.48, 24.26] 900    0.00
-Distância média ao limiar: amostras que todos erram 1.02 | amostras que todos acertam 2.85

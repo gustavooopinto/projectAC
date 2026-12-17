@@ -20,6 +20,4 @@ from .classificadores.random_forest import (treinar_random_forest, prever_random
                                             grafico_n_arvores)
 from .teste import (melhores_configuracoes, avaliar_teste, avaliar_teste_todos, imprimir_por_classe,
                     grafico_matriz_confusao, grafico_teste)
-from .analise_erros import (risco_latente, limiares_latentes, prever_latente, teto_desempenho, erros_vs_distancia,
-                            erros_vs_em_falta, erros_comuns, comparar_erradas, grafico_latente,
-                            grafico_erros_scatter)
+from .analise_erros import erros_vs_em_falta, erros_comuns, comparar_erradas, grafico_erros_scatter

@@ -17,8 +17,7 @@ from metodos import (carregar_csv, preprocessar, separar_teste, normalizar, CLAS
                      treinar_random_forest, prever_random_forest, procurar_n_arvores, grafico_n_arvores,
                      melhores_configuracoes, avaliar_teste_todos, imprimir_por_classe, grafico_matriz_confusao,
                      grafico_teste,
-                     risco_latente, teto_desempenho, erros_vs_distancia, erros_vs_em_falta, erros_comuns,
-                     comparar_erradas, grafico_latente, grafico_erros_scatter)
+                     erros_vs_em_falta, erros_comuns, comparar_erradas, grafico_erros_scatter)
 
 PATH = os.path.dirname(os.path.abspath(__file__))
 FIG = os.path.join(PATH, "figuras")
@@ -270,20 +269,3 @@ if __name__ == "__main__":
         for n, c in enumerate(np.bincount(ec, minlength=len(previsoes) + 1)):
             print(f"  {n:2d}: {c:5d} amostras")
 
-        # Causa dos erros: o target vem de uma fórmula + ruído (dataset/generate_dataset.py)
-        r_lat = risco_latente(df)
-        m_or, M_or, lim = teto_desempenho(r_lat, y, idx_dev, idx_teste, len(CLASSES))
-        print("\nOráculo que conhece a fórmula do target sem ruído (limiares no desenvolvimento, avaliado no teste):")
-        print(f"  Accuracy {m_or['accuracy']:.3f} | F1 score {m_or['f1']:.3f} | "
-              f"Sensitivity {m_or['sensitivity']:.3f} | Precision {m_or['precision']:.3f}")
-        print(pd.DataFrame(M_or, index=CLASSES, columns=CLASSES).to_string())
-        y_or = np.searchsorted(lim, r_lat[idx_teste])
-        errados = y_pred != y_teste
-        print(f"Erros do modelo final que o oráculo também erra: {100 * np.mean(y_or[errados] != y_teste[errados]):.1f}%")
-        tab, dist = erros_vs_distancia(r_lat[idx_teste], y_pred, y_teste, lim)
-        print("\nErro (%) do modelo final pela distância do risco latente ao limiar de classe mais próximo:")
-        print(tab.round(2).to_string(index=False))
-        print(f"Distância média ao limiar: amostras que todos erram {dist[ec == len(previsoes)].mean():.2f} | "
-              f"amostras que todos acertam {dist[ec == 0].mean():.2f}")
-        grafico_latente(r_lat[idx_teste], y_teste, y_pred, lim, CLASSES, os.path.join(FIG, "analise_erros"),
-                        "risco_latente.png")
